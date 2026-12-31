@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliminar tus datos · Nubeo</title>
+<meta name="description" content="Cómo solicitar y obtener la eliminación de tus datos en Nubeo, la app de avisos de lluvia.">
+<meta name="theme-color" content="#0B1236">
+<style>
+  :root { --noche:#0B1236; --noche2:#101A47; --mint:#8FF3E2; --aqua:#5CD6F5; --texto:#EAF0FF; --texto2:#B9C4E4; --tenue:#7F8BB3; --linea:rgba(143,243,226,.16); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background: radial-gradient(1200px 600px at 80% -10%, #1B2A6B 0%, transparent 60%), var(--noche); color:var(--texto);
+         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--mint); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 28px 0 10px; display:flex; align-items:center; gap:12px; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; display:grid; place-items:center;
+          background: linear-gradient(145deg, #2B3F94, #0B1236); box-shadow: inset 0 0 0 1px var(--linea); font-size: 18px; }
+  .marca { font-weight: 700; letter-spacing: .3px; font-size: 18px; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 34px 0 6px; letter-spacing: -.3px; }
+  .meta { color: var(--tenue); font-size: 13.5px; margin: 0 0 26px; }
+  .resumen { background: linear-gradient(180deg, rgba(143,243,226,.08), rgba(143,243,226,.02)); border: 1px solid var(--linea);
+             border-radius: 18px; padding: 16px 18px; margin: 0 0 30px; color: var(--texto2); font-size: 15px; }
+  .resumen strong { color: var(--texto); }
+  h2 { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--mint); margin: 34px 0 10px; }
+  p { margin: 0 0 14px; color: var(--texto2); }
+  p strong, li strong { color: var(--texto); }
+  ul { margin: 0 0 14px; padding-left: 20px; color: var(--texto2); }
+  li { margin-bottom: 6px; }
+  .caja { border: 1px solid var(--linea); border-radius: 14px; padding: 14px 18px 4px; background: rgba(255,255,255,.02); }
+  footer { margin: 46px 0 40px; padding-top: 18px; border-top: 1px solid var(--linea); color: var(--tenue); font-size: 13px; }
+  footer a { color: var(--texto2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="logo" aria-hidden="true">☔</span><span class="marca">Nubeo</span></header>
+  <h1>Eliminar tus datos</h1>
+  <p class="meta">App: <strong>Nubeo</strong> (avisos de lluvia para España) · Desarrollador: Joaquín del Hoyo Villar (Hobby Soft) · Última actualización: 31 de diciembre de 2026</p>
+
+  <div class="resumen">
+    <strong>Resumen:</strong> Nubeo no tiene cuentas. Lo único que guarda de ti en nuestro servidor es un registro anónimo con el identificador
+    de tu instalación, el token de notificaciones, las zonas que vigilas y tus ajustes de avisos. Al desactivar los avisos se borra solo; y si nos escribes, lo borramos nosotros.
+  </div>
+
+  <h2>Opción 1 · Desde la propia app (inmediato)</h2>
+  <ul>
+    <li>Abre <strong>Nubeo</strong> y entra en la pestaña <strong>Ajustes</strong>.</li>
+    <li>Desactiva <strong>«Avisos de lluvia»</strong> y <strong>«Avisos oficiales AEMET»</strong>. Si apagas los dos, la app avisa al servidor y este
+        <strong>borra tu token de notificaciones y tus ubicaciones vigiladas</strong> al momento; no vuelve a guardar nada hasta que enciendas alguno.</li>
+    <li>Puedes borrar una a una tus localidades guardadas en la pestaña <strong>Localidades</strong> (deslizando o desde la propia localidad).</li>
+    <li>Los datos que solo están en tu móvil (preferencias, localidades, última imagen del radar) se borran al <strong>desinstalar la app</strong>
+        o al borrar sus datos desde Ajustes de Android → Aplicaciones → Nubeo → Almacenamiento.</li>
+  </ul>
+
+  <h2>Opción 2 · Escribiéndonos</h2>
+  <p>Envía un correo a <a href="mailto:support@quakeesalert.com?subject=Eliminar%20mis%20datos%20de%20Nubeo">support@quakeesalert.com</a> con el asunto
+  «Eliminar mis datos de Nubeo». Te responderemos en el plazo máximo de un mes.</p>
+  <p>Como no hay cuentas ni datos personales, para localizar tu registro necesitamos el <strong>identificador de instalación</strong> (un UUID anónimo
+  que puedes ver en Ajustes → Información de privacidad) o, si no lo tienes, la fecha aproximada en que activaste los avisos y las zonas que vigilabas.
+  Con eso borramos tu registro de dispositivo completo.</p>
+
+  <h2>Qué datos se eliminan</h2>
+  <ul>
+    <li><strong>Registro de dispositivo en el servidor (MongoDB Atlas, UE):</strong> identificador anónimo de instalación, token de notificaciones push,
+        ubicaciones vigiladas (hasta 5, con nombre, coordenadas y radio), localidades guardadas y ajustes de avisos (umbral de lluvia, antelación, horas de silencio, sonido, vibración, idioma).</li>
+    <li><strong>Datos en tu móvil:</strong> preferencias, localidades, última localidad consultada y última copia del radar y del mapa de calidad del aire.</li>
+  </ul>
+
+  <h2>Qué se conserva y durante cuánto tiempo</h2>
+  <p>Tras eliminar tu registro <strong>no conservamos ningún dato personal ni identificable</strong>: no hay copias de seguridad con tu registro ni se guarda historial de ubicaciones ni de notificaciones.
+  Solo pueden quedar registros técnicos mínimos del servidor (direcciones IP en los logs de acceso, sin contenido personal) durante el tiempo estrictamente necesario para la seguridad del servicio, máximo 90 días.
+  Si no nos escribes ni desactivas los avisos, tu registro se borra solo a los <strong>180 días sin abrir la app</strong> (o a los 30 días si el dispositivo ya no tiene token válido, por ejemplo tras desinstalarla).
+  Más detalles en la <a href="../">política de privacidad</a>.</p>
+
+  <footer>
+    <p>Nubeo es un proyecto independiente. Contacto: <a href="mailto:support@quakeesalert.com">support@quakeesalert.com</a></p>
+  </footer>
+</div>
+</body>
+</html>
